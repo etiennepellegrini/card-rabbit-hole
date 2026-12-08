@@ -972,6 +972,10 @@
           "url": "https://www.youtube.com/watch?v=vG3hSfTdD2Y"
         },
         {
+          "label": "Andrei Jikh",
+          "url": "https://www.youtube.com/watch?v=WGOadynU9qo"
+        },
+        {
           "label": "Andrei Jikh / theory11 — free tutorial",
           "url": "https://store.theory11.com/products/card-flick-by-andrei-jikh"
         },
@@ -1026,6 +1030,10 @@
         "card-flick"
       ],
       "tutorials": [
+        {
+          "label": "December Boys",
+          "url": "https://www.youtube.com/watch?v=8mCTr4Hv0dA&t=465s"
+        },
         {
           "label": "December Boys — card throws",
           "url": "https://decemberboys.com.ua/en/tutorials/card-throwings/"
@@ -1197,7 +1205,7 @@
       "tutorials": [
         {
           "label": "Virtuoso — official paid Flicker Shot tutorial",
-          "url": "https://shop.thevirts.com/"
+          "url": "https://tutorials.thevirts.com/flicker-shot-tutorial"
         },
         {
           "label": "December Boys — card throws",
