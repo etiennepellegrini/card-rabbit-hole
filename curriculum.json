@@ -152,12 +152,16 @@
       "prerequisites": [],
       "tutorials": [
         {
-          "label": "Grip tutorial",
+          "label": "School of Cardistry",
           "url": "https://www.youtube.com/watch?v=e8PAMLgLcfY"
         },
         {
           "label": "Lotusinhand bootcamp",
           "url": "https://www.lotusinhand.com/tutorials-intro"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=bt0RumRuwGQ&t=20s"
         }
       ],
       "target": "Deal ten cards without squeezing or shifting the pack.",
@@ -180,8 +184,12 @@
       ],
       "tutorials": [
         {
-          "label": "Grip tutorial",
+          "label": "School of Cardistry",
           "url": "https://www.youtube.com/watch?v=e8PAMLgLcfY"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=bt0RumRuwGQ&t=88s"
         }
       ],
       "target": "Switch between mechanics and end grip ten times without scattering cards.",
@@ -201,8 +209,12 @@
       ],
       "tutorials": [
         {
-          "label": "Grip tutorial",
+          "label": "School of Cardistry",
           "url": "https://www.youtube.com/watch?v=e8PAMLgLcfY"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=bt0RumRuwGQ&t=52s"
         }
       ],
       "target": "Set the grip and release back to mechanics five times with the fingers gently curved.",
@@ -248,7 +260,7 @@
           "url": "https://shop.52kards.com/blogs/tutorials/overhand-shuffle"
         },
         {
-          "label": "Alternate video tutorial",
+          "label": "52Kards",
           "url": "https://www.youtube.com/watch?v=A0J_487VquE"
         },
         {
@@ -280,6 +292,10 @@
         {
           "label": "Illustrated guide",
           "url": "https://cardistry.selectacard.com/riffle-shuffle-and-bridge.html"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=8eN1FIVVU4Q"
         }
       ],
       "target": "Get five clean interleaves. Add a shallow bridge only if the release is comfortable.",
@@ -389,8 +405,12 @@
           "url": "https://cardistry.selectacard.com/faro-shuffle.html"
         },
         {
-          "label": "Alternate video tutorial",
+          "label": "School of Cardistry",
           "url": "https://www.youtube.com/watch?v=T0yO2n8x_DI"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=A-tSm8g-_pw"
         }
       ],
       "target": "On a cheap, lightly broken-in deck, get ten consecutive full weaves with light pressure before drilling on a favorite deck.",
@@ -441,12 +461,16 @@
       ],
       "tutorials": [
         {
-          "label": "dealersgrip tips",
+          "label": "dealersgrip",
           "url": "https://www.youtube.com/watch?v=2_KndJznY5A"
         },
         {
-          "label": "Alternate video tutorial",
+          "label": "Lotus in Hand",
           "url": "https://www.youtube.com/watch?v=MVsjBiCVeTE"
+        },
+        {
+          "label": "School of Cardistry",
+          "url": "https://www.youtube.com/watch?v=YWUHUFNR2Tc"
         }
       ],
       "target": "Land five clean rotations and close without adjusting your grip.",
@@ -468,8 +492,12 @@
       ],
       "tutorials": [
         {
-          "label": "Scissor cut video",
+          "label": "Lotus in Hand",
           "url": "https://www.youtube.com/watch?v=z9YkyM0hG3M"
+        },
+        {
+          "label": "School of Cardistry",
+          "url": "https://www.youtube.com/watch?v=1E0n6kamKFo"
         }
       ],
       "target": "Get five unhurried opens and closes with a small packet, then work up to full deck.",
@@ -490,8 +518,12 @@
       ],
       "tutorials": [
         {
-          "label": "Mirror the Charlier tutorial",
+          "label": "Lotus in Hand",
           "url": "https://www.youtube.com/watch?v=BNC_DD9XccI"
+        },
+        {
+          "label": "School of Cardistry",
+          "url": "https://www.youtube.com/watch?v=YdBdW0OlLpQ"
         }
       ],
       "target": "Get five clean reps on each side separately, then alternate.",
@@ -512,12 +544,16 @@
       ],
       "tutorials": [
         {
-          "label": "Swing cut video",
+          "label": "School of Cardistry",
           "url": "https://www.youtube.com/watch?v=Rn5lmEQej_k"
         },
         {
           "label": "Animated steps",
           "url": "https://cardistry.selectacard.com/swing-cut.html"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=OnIiuuJBfTY"
         }
       ],
       "target": "Transfer ten packets smoothly without squeezing or dropping cards.",
@@ -540,6 +576,10 @@
         {
           "label": "Illustrated lesson with video",
           "url": "https://cardistry.selectacard.com/swivel-cut.html"
+        },
+        {
+          "label": "School of Cardistry",
+          "url": "https://www.youtube.com/watch?v=Rn5lmEQej_k"
         }
       ],
       "target": "Make ten controlled transfers with the receiving hand ready.",
@@ -573,7 +613,7 @@
           "url": "https://cardistry.selectacard.com/sybil-cut.html"
         },
         {
-          "label": "Alternate video tutorial",
+          "label": "dealersgrip",
           "url": "https://www.youtube.com/watch?v=TB5DRyTPVZE"
         }
       ],
@@ -644,12 +684,16 @@
       ],
       "tutorials": [
         {
-          "label": "Ribbon spread video",
+          "label": "School of Cardistry",
           "url": "https://www.youtube.com/watch?v=0gGONQKuM5s"
         },
         {
           "label": "52Kards lesson",
           "url": "https://52kards.com/video/ribbon-spread/"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=-w3RX2VELkk"
         }
       ],
       "target": "Make and gather five spreads with even spacing.",
@@ -670,12 +714,16 @@
       ],
       "tutorials": [
         {
-          "label": "Thumb fan video",
+          "label": "School of Cardistry",
           "url": "https://www.youtube.com/watch?v=2Rxky5ilkSo"
         },
         {
           "label": "dealersgrip",
           "url": "https://www.youtube.com/watch?v=fZqLvpgyePY"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=XFIQk2LiKD0"
         }
       ],
       "target": "Make five evenly spaced fans and close each one cleanly.",
@@ -696,8 +744,16 @@
       ],
       "tutorials": [
         {
-          "label": "One-handed fan video",
+          "label": "Fontaine",
           "url": "https://www.youtube.com/watch?v=7Ld1yztVSRA"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=1E7t2BUM2rw"
+        },
+        {
+          "label": "School of Cardistry",
+          "url": "https://www.youtube.com/watch?v=8MF9m9A_Cpg"
         }
       ],
       "target": "Open and gather five fans with half a deck, then increase the packet size.",
@@ -720,6 +776,10 @@
         {
           "label": "Pressure fan video",
           "url": "https://www.youtube.com/watch?v=AVdkFSCKwsU"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=-GN_azvuYH4"
         }
       ],
       "target": "Make five even fans using only enough flex to release the cards.",
@@ -745,7 +805,7 @@
           "url": "https://www.youtube.com/watch?v=TpJhxz-z17g"
         },
         {
-          "label": "Alternate video tutorial",
+          "label": "School of Cardistry",
           "url": "https://www.youtube.com/watch?v=OhpGcjCzL5g"
         }
       ],
@@ -799,6 +859,10 @@
         {
           "label": "52Kards Waterfall video",
           "url": "https://52kards.com/video/waterfall/"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=H0uZAZ537kI"
         }
       ],
       "target": "Make three low cascades with an even release and no cards escaping.",
@@ -819,6 +883,14 @@
         {
           "label": "theory11 video",
           "url": "https://www.theory11.com/media/790-one-card-twirl-tutorial"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=rthYyF1PfRY"
+        },
+        {
+          "label": "School of Cardistry",
+          "url": "https://www.youtube.com/watch?v=aScUHcsIrvI"
         }
       ],
       "target": "Make ten smooth rotations without regripping mid-move.",
@@ -841,6 +913,14 @@
         {
           "label": "52Kards video",
           "url": "https://shop.52kards.com/blogs/tutorials/pirouette-card-spin"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=LsdRkzNHDNU"
+        },
+        {
+          "label": "School of Cardistry",
+          "url": "https://www.youtube.com/watch?v=HDbxF6ONp5I"
         }
       ],
       "target": "Get five centered spins and recover the card cleanly.",
@@ -859,8 +939,12 @@
       "prerequisites": [],
       "tutorials": [
         {
-          "label": "Anna DeGuzman tutorial",
+          "label": "Anna DeGuzman",
           "url": "https://www.youtube.com/watch?v=97sVq6xLO8E"
+        },
+        {
+          "label": "School of Cardistry",
+          "url": "https://www.youtube.com/watch?v=yh6y9duc9sI"
         }
       ],
       "target": "Keep the chosen point nearly fixed in five slow reps on camera.",
@@ -881,7 +965,7 @@
       ],
       "tutorials": [
         {
-          "label": "52Kards shooting technique",
+          "label": "52Kards",
           "url": "https://www.youtube.com/watch?v=I0GuV9rRhjY"
         }
       ],
@@ -908,8 +992,16 @@
           "url": "https://52kards.com/video/hot-shot-cut/"
         },
         {
-          "label": "Alternate video tutorial",
+          "label": "Rise Magic",
           "url": "https://www.youtube.com/watch?v=J5zyMSEvNv4"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=aTV-TTI3ZPw"
+        },
+        {
+          "label": "School of Cardistry",
+          "url": "https://www.youtube.com/watch?v=ENTgs9pxzEE"
         }
       ],
       "target": "Catch five low shots from the cut before adding height.",
@@ -932,6 +1024,10 @@
         {
           "label": "52Kards video",
           "url": "https://shop.52kards.com/blogs/tutorials/card-tricks-tg-murphy-deck-flip-tutorial"
+        },
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=DFIf1ZC1lY4"
         }
       ],
       "target": "Catch five low flips with the pack squared.",
@@ -992,7 +1088,7 @@
       ],
       "tutorials": [
         {
-          "label": "52Kards video",
+          "label": "52Kards",
           "url": "https://www.youtube.com/watch?v=gIJB0iACRCY"
         },
         {

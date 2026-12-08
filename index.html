@@ -1533,7 +1533,10 @@ main:focus-visible {
 /* Practice management: same palette and card treatment. */
 .view-switch{display:flex;gap:8px;margin-bottom:12px;}
 .view-switch .btn,.board-tabs .btn,.tutorial-choices .btn{min-height:44px;}
-.tutorial-choices .btn{white-space:normal;text-align:left;}
+ .tutorial-choices .btn{white-space:normal;text-align:left;}
+.tutorial .video{margin-bottom:4px;}
+.tutorial .tutorial-watch{line-height:1.35;margin:0 0 8px;}
+.tutorial .tutorial-watch a,.tutorial .tutorial-watch .small{font-size:.75rem;}
 .view-switch [aria-pressed=true],.board-tabs [aria-pressed=true],.tutorial-choices [aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold);}
 .lesson-status{min-height:44px;width:auto;max-width:100%;font-size:16px;}
 .catalog-card[data-card-status=reliable]{border-color:#63816b;}
@@ -1773,17 +1776,23 @@ function yt(url){
   const u=new URL(url);let id=u.hostname==='youtu.be'?u.pathname.slice(1):u.hostname==='www.youtube.com'&&u.pathname==='/watch'?u.searchParams.get('v'):null;
   return id&&/^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
 }
+const TUTORIAL_CHANNEL_PRIORITY = ['Lotus in Hand','School of Cardistry'];
+function orderedClips(l) {
+  const rank = t => {const i=TUTORIAL_CHANNEL_PRIORITY.indexOf(t.label);return i<0?TUTORIAL_CHANNEL_PRIORITY.length:i;};
+  return l.tutorials.filter(t=>yt(t.url)).sort((a,b)=>rank(a)-rank(b));
+}
 function tutorial(l){
-  const first=l.tutorials[0],clips=l.tutorials.filter(t=>yt(t.url)),clip=clips[0];
-  let panel='<section class="panel tutorial"><div class="micro">Primary tutorial</div>';
-  if(!clip || clip!==first)panel+='<p>'+link(first.label,first.url)+'</p>';
+  const first=l.tutorials[0],clips=orderedClips(l),clip=clips[0];
+  let panel='<section class="panel tutorial"><div class="micro">'+(clips.length>1?'Tutorial videos':'Primary tutorial')+'</div>';
   if(clip){
     const id=yt(clip.url);
-    if(clips.length>1)panel+='<div class="chips tutorial-choices" role="group" aria-label="Choose tutorial video">'+clips.map((t,i)=>'<button type="button" class="btn" data-video="'+yt(t.url)+'" data-watch="'+esc(t.url)+'" data-video-label="'+esc(t.label)+'" aria-pressed="'+(i===0)+'">'+esc(t.label)+'</button>').join('')+'</div>';
-    panel+='<p class="small" data-current-tutorial>'+esc(clip.label)+'</p>'+
-    '<div class="video"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><button type="button" data-video="'+id+'" data-watch="'+esc(clip.url)+'" data-video-label="'+esc(clip.label)+'" aria-label="Play tutorial for '+esc(l.name)+'">▷ &nbsp; Load video</button></div><p class="tutorial-watch">'+link('Watch on YouTube',clip.url)+'</p><p class="small">If the player is blocked, use the watch link.</p>';
-  }
-  const extras=l.tutorials.filter(t=>t!==first&&!clips.includes(t));
+    panel+='<div class="video"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><button type="button" data-video="'+id+'" data-watch="'+esc(clip.url)+'" data-video-label="'+esc(clip.label)+'" aria-label="Play tutorial for '+esc(l.name)+'">▷ &nbsp; Load video</button></div><p class="tutorial-watch">'+link('Watch on YouTube',clip.url)+(clips.length===1?' <span class="small"> · '+esc(clip.label)+'</span>':'')+'</p>';
+    if(clips.length>1){
+      const seen=new Map();
+      panel+='<div class="chips tutorial-choices" role="group" aria-label="Choose tutorial video">'+clips.map((t,i)=>{const count=(seen.get(t.label)||0)+1;seen.set(t.label,count);const label=count===1?t.label:'Alternate '+t.label+(count>2?' '+(count-1):'');return '<button type="button" class="btn" data-video="'+yt(t.url)+'" data-watch="'+esc(t.url)+'" data-video-label="'+esc(label)+'" aria-pressed="'+(i===0)+'">'+esc(label)+'</button>';}).join('')+'</div>';
+    }
+  } else if(first)panel+='<p>'+link(first.label,first.url)+'</p>';
+  const extras=l.tutorials.filter(t=>clip?!clips.includes(t):t!==first);
   return panel+'</section>'+(extras.length?details('More tutorials & references ('+extras.length+')','<ul>'+extras.map(t=>'<li>'+link(t.label,t.url)+'</li>').join('')+'</ul>'):'');
 }
 function lesson(l){
@@ -1955,7 +1964,6 @@ main.addEventListener('click',ev=>{
     frame.title=b.dataset.videoLabel||b.getAttribute('aria-label')||'Tutorial video';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.src='https://www.youtube-nocookie.com/embed/'+b.dataset.video+'?autoplay=1'+(/^\d+s?$/.test(time)?'&start='+parseInt(time,10):'');
     panel.querySelectorAll('.tutorial-choices button').forEach(choice=>choice.setAttribute('aria-pressed',String(choice.dataset.watch===b.dataset.watch)));
-    panel.querySelector('[data-current-tutorial]').textContent=b.dataset.videoLabel;
     panel.querySelector('.tutorial-watch a').href=b.dataset.watch;
     container.classList.remove('no-preview');container.replaceChildren(frame);return;
   }
