@@ -1532,8 +1532,9 @@ main:focus-visible {
 
 /* Practice management: same palette and card treatment. */
 .view-switch{display:flex;gap:8px;margin-bottom:12px;}
-.view-switch .btn,.board-tabs .btn{min-height:44px;}
-.view-switch [aria-pressed=true],.board-tabs [aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold);}
+.view-switch .btn,.board-tabs .btn,.tutorial-choices .btn{min-height:44px;}
+.tutorial-choices .btn{white-space:normal;text-align:left;}
+.view-switch [aria-pressed=true],.board-tabs [aria-pressed=true],.tutorial-choices [aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold);}
 .lesson-status{min-height:44px;width:auto;max-width:100%;font-size:16px;}
 .catalog-card[data-card-status=reliable]{border-color:#63816b;}
 .catalog-card[data-card-status=learning]{border-color:#a48759;}
@@ -2190,6 +2191,29 @@ main:focus-visible {
       ],
       "target": "Hold the expanded display for two seconds and close three times without a drop.",
       "troubleshooting": "Check which finger grips each packet before you extend the display.",
+      "deckRule": "packets"
+    },
+    {
+      "id": "chrome",
+      "name": "Chrome",
+      "discipline": "cardistry",
+      "category": "two-handed-and-multi-packet-cuts",
+      "type": "Multi-packet cut",
+      "difficulty": "Stretch",
+      "description": "Open the deck into a rotating pentagonal packet display, then resolve the shape back into a squared deck.",
+      "before": "Comfortable elevated/straddle grip and basic multi-packet handling. Sybil is useful preparation, not a mandatory prerequisite.",
+      "prerequisites": [
+        "elevated-grip",
+        "swing"
+      ],
+      "tutorials": [
+        {
+          "label": "Chrome tutorial (YouTube)",
+          "url": "https://youtu.be/trYm1dOP_OA"
+        }
+      ],
+      "target": "Form the pentagon slowly, hold it briefly, then complete three clean rotations and closes without dropping packets.",
+      "troubleshooting": "Practice the entry, display and closing rotation separately. Find the pivot points rather than forcing packets; use a lightly broken-in deck and keep the grip relaxed.",
       "deckRule": "packets"
     },
     {
@@ -4220,7 +4244,7 @@ const categories = byId(guide.categories);
 const articles = byId(guide.articles);
 const main = document.getElementById('main');
 const tabs = [['home','Practice table'], ['lessons','Lessons'], ['roadmap','Roadmap'], ['notes','Field notes'], ['journal','Journal'], ['backup','Backups']];
-const GUIDE_VERSION='3.1', GUIDE_UPDATED='2026-12-08';
+const GUIDE_VERSION='3.2', GUIDE_UPDATED='2026-12-08';
 const storageKey='card-rabbit-hole-v3';
 const statuses=[['not-started','Not started'],['learning','Learning'],['reliable','Reliable']];
 const statusLabel=id=>statuses.find(([v])=>v===id)?.[1]||'Not started';
@@ -4392,15 +4416,16 @@ function yt(url){
   return id&&/^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
 }
 function tutorial(l){
-  const first=l.tutorials[0],clip=l.tutorials.find(t=>yt(t.url));
+  const first=l.tutorials[0],clips=l.tutorials.filter(t=>yt(t.url)),clip=clips[0];
   let panel='<section class="panel tutorial"><div class="micro">Primary tutorial</div>';
   if(!clip || clip!==first)panel+='<p>'+link(first.label,first.url)+'</p>';
   if(clip){
     const id=yt(clip.url);
-    panel+=(clip!==first?'<p class="small">Companion video · '+esc(clip.label)+'</p>':'')+
-    '<div class="video"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><button type="button" data-video="'+id+'" data-watch="'+esc(clip.url)+'" aria-label="Play tutorial for '+esc(l.name)+'">▷ &nbsp; Load video</button></div><p>'+link('Watch on YouTube',clip.url)+(first===clip?' <span class="small"> · '+esc(clip.label)+'</span>':'')+'</p><p class="small">If the player is blocked, use the watch link.</p>';
+    if(clips.length>1)panel+='<div class="chips tutorial-choices" role="group" aria-label="Choose tutorial video">'+clips.map((t,i)=>'<button type="button" class="btn" data-video="'+yt(t.url)+'" data-watch="'+esc(t.url)+'" data-video-label="'+esc(t.label)+'" aria-pressed="'+(i===0)+'">'+esc(t.label)+'</button>').join('')+'</div>';
+    panel+='<p class="small" data-current-tutorial>'+esc(clip.label)+'</p>'+
+    '<div class="video"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><button type="button" data-video="'+id+'" data-watch="'+esc(clip.url)+'" data-video-label="'+esc(clip.label)+'" aria-label="Play tutorial for '+esc(l.name)+'">▷ &nbsp; Load video</button></div><p class="tutorial-watch">'+link('Watch on YouTube',clip.url)+'</p><p class="small">If the player is blocked, use the watch link.</p>';
   }
-  const extras=l.tutorials.filter(t=>t!==first&&t!==clip);
+  const extras=l.tutorials.filter(t=>t!==first&&!clips.includes(t));
   return panel+'</section>'+(extras.length?details('More tutorials & references ('+extras.length+')','<ul>'+extras.map(t=>'<li>'+link(t.label,t.url)+'</li>').join('')+'</ul>'):'');
 }
 function lesson(l){
@@ -4566,11 +4591,14 @@ main.addEventListener('click',ev=>{
     results();return;
   }
   if(b.dataset.video){
+    const panel=b.closest('.tutorial'),container=panel.querySelector('.video');
     const frame=document.createElement('iframe'),u=new URL(b.dataset.watch);
-    const time=u.searchParams.get('t')||'';
-    frame.title=b.getAttribute('aria-label');frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+    const time=u.searchParams.get('t')||u.searchParams.get('start')||'';
+    frame.title=b.dataset.videoLabel||b.getAttribute('aria-label')||'Tutorial video';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.src='https://www.youtube-nocookie.com/embed/'+b.dataset.video+'?autoplay=1'+(/^\d+s?$/.test(time)?'&start='+parseInt(time,10):'');
-    const container=b.parentElement;
+    panel.querySelectorAll('.tutorial-choices button').forEach(choice=>choice.setAttribute('aria-pressed',String(choice.dataset.watch===b.dataset.watch)));
+    panel.querySelector('[data-current-tutorial]').textContent=b.dataset.videoLabel;
+    panel.querySelector('.tutorial-watch a').href=b.dataset.watch;
     container.classList.remove('no-preview');container.replaceChildren(frame);return;
   }
   if(b.dataset.remove){
