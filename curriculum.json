@@ -86,7 +86,12 @@
     },
     {
       "id": "single-card-moves-and-aerials",
-      "name": "Single-card moves and aerials",
+      "name": "Single-card moves",
+      "discipline": "cardistry"
+    },
+    {
+      "id": "aerials-and-card-shots",
+      "name": "Aerials & card shots",
       "discipline": "cardistry"
     },
     {
@@ -952,10 +957,152 @@
       "deckRule": "friction"
     },
     {
+      "id": "card-flick",
+      "name": "Flick (card flick)",
+      "discipline": "cardistry",
+      "category": "aerials-and-card-shots",
+      "type": "Single-card aerial",
+      "difficulty": "Beginner",
+      "description": "Flick a loose playing card from one hand to the other; Andrei Jikh teaches a version inspired by Now You See Me 2.",
+      "before": "One loose card; no cuts needed.",
+      "prerequisites": [],
+      "tutorials": [
+        {
+          "label": "School of Cardistry",
+          "url": "https://www.youtube.com/watch?v=vG3hSfTdD2Y"
+        },
+        {
+          "label": "Andrei Jikh / theory11 — free tutorial",
+          "url": "https://store.theory11.com/products/card-flick-by-andrei-jikh"
+        },
+        {
+          "label": "December Boys — card throws",
+          "url": "https://decemberboys.com.ua/en/tutorials/card-throwings/"
+        }
+      ],
+      "target": "Catch five of ten gentle flicks at hand-to-hand distance.",
+      "troubleshooting": "Use a spare card over a bed; favor a relaxed, comfortable release and keep the receiving hand nearby.",
+      "aliases": [
+        "Card flick",
+        "Flic"
+      ],
+      "deckRule": "marks"
+    },
+    {
+      "id": "thumb-propulsion",
+      "name": "Thumb Propulsion",
+      "discipline": "cardistry",
+      "category": "aerials-and-card-shots",
+      "type": "Deck-to-hand shot",
+      "difficulty": "Intermediate",
+      "description": "Andrei Jikh's thumb-driven shot launches a single card from the deck; taught to Dave Franco for Now You See Me 2.",
+      "before": "Mechanics grip; the loose-card flick is useful but optional.",
+      "prerequisites": [
+        "grips"
+      ],
+      "tutorials": [
+        {
+          "label": "Andrei Jikh / theory11 — free tutorial",
+          "url": "https://store.theory11.com/products/thumb-propulsion-by-andrei-jikh"
+        }
+      ],
+      "target": "Release and catch five single cards in a row at close range.",
+      "troubleshooting": "Use a sound spare deck, avoid squeezing the pack, and stop if the thumb or fingers feel strained.",
+      "aliases": [
+        "Thumb shot"
+      ],
+      "deckRule": "aerial"
+    },
+    {
+      "id": "backdrop",
+      "name": "Backdrop",
+      "discipline": "cardistry",
+      "category": "aerials-and-card-shots",
+      "type": "Single-card aerial",
+      "difficulty": "Intermediate",
+      "description": "Kevin Ho's horizontal hand-to-hand shot from a tensioned single-card position.",
+      "before": "Comfortable short card catches.",
+      "prerequisites": [
+        "card-flick"
+      ],
+      "tutorials": [
+        {
+          "label": "December Boys — card throws",
+          "url": "https://decemberboys.com.ua/en/tutorials/card-throwings/"
+        },
+        {
+          "label": "Cardistry Base — Backdrop",
+          "url": "https://cardistrybase.com/moves/6e1c2b78-118c-4c28-9171-5e0844a95398"
+        }
+      ],
+      "target": "Catch five short horizontal shots without permanently bending the card.",
+      "troubleshooting": "Practice gently with a sacrificial card; do not force finger positions or hyperextend joints.",
+      "aliases": [
+        "Back drop"
+      ],
+      "deckRule": "marks"
+    },
+    {
+      "id": "boomerang-toss",
+      "name": "Boomerang Toss",
+      "discipline": "cardistry",
+      "category": "aerials-and-card-shots",
+      "type": "Returning aerial",
+      "difficulty": "Intermediate",
+      "description": "Send a loose spinning card into the air and catch it when it curves back.",
+      "before": "Basic flick and comfortable catches.",
+      "prerequisites": [
+        "card-flick"
+      ],
+      "tutorials": [
+        {
+          "label": "52Kards",
+          "url": "https://www.youtube.com/watch?v=OP0AwI6t9_Y"
+        }
+      ],
+      "target": "Catch five gentle returning tosses in an uncluttered space.",
+      "troubleshooting": "Start with a small toss over a bed and keep away from faces, pets and fragile objects.",
+      "aliases": [
+        "Boomerang card",
+        "Card boomerang"
+      ],
+      "deckRule": "aerial"
+    },
+    {
+      "id": "top-shot",
+      "name": "Top Shot",
+      "discipline": "cardistry",
+      "category": "aerials-and-card-shots",
+      "type": "Deck-to-hand shot",
+      "difficulty": "Stretch",
+      "description": "Lennart Green's production sends the top card across to the other hand, turning it face up.",
+      "before": "Mechanics grip; familiarity with short catches is helpful.",
+      "prerequisites": [
+        "grips",
+        "card-shot"
+      ],
+      "tutorials": [
+        {
+          "label": "52Kards",
+          "url": "https://www.youtube.com/watch?v=LgoPxN5dnRg"
+        },
+        {
+          "label": "52Kards — original Top Shot lesson",
+          "url": "https://shop.52kards.com/blogs/tutorials/top-shot"
+        }
+      ],
+      "target": "Catch five clean face-up productions at comfortable hand-to-hand distance.",
+      "troubleshooting": "Use a working deck and avoid forcing the release; prioritize consistent single-card separation.",
+      "aliases": [
+        "Lennart Green Top Shot"
+      ],
+      "deckRule": "aerial"
+    },
+    {
       "id": "card-shot",
       "name": "Card shot",
       "discipline": "cardistry",
-      "category": "single-card-moves-and-aerials",
+      "category": "aerials-and-card-shots",
       "type": "Aerial",
       "difficulty": "Intermediate",
       "description": "Launch a single card and catch it cleanly with the receiving hand.",
@@ -977,7 +1124,7 @@
       "id": "hotshot",
       "name": "Hot Shot Cut",
       "discipline": "cardistry",
-      "category": "single-card-moves-and-aerials",
+      "category": "aerials-and-card-shots",
       "type": "Cut into aerial",
       "difficulty": "Stretch",
       "description": "Daryl’s flourish launches one card from a one-handed cut. It also works as a magic reveal.",
@@ -1012,7 +1159,7 @@
       "id": "deck-flip",
       "name": "TG Murphy deck flip",
       "discipline": "cardistry",
-      "category": "single-card-moves-and-aerials",
+      "category": "aerials-and-card-shots",
       "type": "Packet aerial",
       "difficulty": "Stretch",
       "description": "Flip the deck in place and catch it as a unit.",
@@ -1032,6 +1179,61 @@
       ],
       "target": "Catch five low flips with the pack squared.",
       "troubleshooting": "Throw only high enough for rotation and use an older deck over a bed.",
+      "deckRule": "aerial"
+    },
+    {
+      "id": "flicker-shot",
+      "name": "Flicker Shot",
+      "discipline": "cardistry",
+      "category": "aerials-and-card-shots",
+      "type": "Returning aerial",
+      "difficulty": "Stretch",
+      "description": "Huron Low / Virtuoso's signature flourish progresses from hand-to-hand shots to a behind-the-back boomerang.",
+      "before": "Reliable flick and boomerang catches.",
+      "prerequisites": [
+        "card-flick",
+        "boomerang-toss"
+      ],
+      "tutorials": [
+        {
+          "label": "Virtuoso — official paid Flicker Shot tutorial",
+          "url": "https://shop.thevirts.com/"
+        },
+        {
+          "label": "December Boys — card throws",
+          "url": "https://decemberboys.com.ua/en/tutorials/card-throwings/"
+        }
+      ],
+      "target": "First catch five basic shots; treat the behind-the-back version as an optional stretch milestone.",
+      "troubleshooting": "Learn the basic variant first; practice in clear space and avoid twisting or overextending the wrist.",
+      "aliases": [
+        "Behind-the-back boomerang"
+      ],
+      "deckRule": "aerial"
+    },
+    {
+      "id": "card-throwing",
+      "name": "Card throwing — distance and targets",
+      "discipline": "cardistry",
+      "category": "aerials-and-card-shots",
+      "type": "Recreational target throwing",
+      "difficulty": "Intermediate",
+      "description": "A separate skill from hand-to-hand cardistry: toss ordinary playing cards toward an inanimate target across a room.",
+      "before": "No cardistry prerequisites; use an unobstructed practice area.",
+      "prerequisites": [],
+      "tutorials": [
+        {
+          "label": "Rick Smith, Jr.",
+          "url": "https://www.youtube.com/watch?v=p4sqC5-PcpU"
+        }
+      ],
+      "target": "Start near a large empty cardboard box or soft target; work toward landing five of ten cards at a comfortable across-room distance. Prioritize control over speed.",
+      "troubleshooting": "Use ordinary paper cards from a spare deck, a soft backstop and a clear area. Never aim at people, animals, glass or screens; avoid sharp or reinforced throwing cards.",
+      "aliases": [
+        "Target throwing",
+        "Distance throwing",
+        "Card toss"
+      ],
       "deckRule": "aerial"
     },
     {
@@ -1790,7 +1992,7 @@
     },
     {
       "period": "Week 2",
-      "text": "Add [thumb fan](#lesson/fan) and a short [spring](#lesson/spring) if comfortable. Choose [Revolution](#lesson/revolution) if you want another cut. For magic, study a few lessons from [Wilson or 52Kards](#note/resources) and film a [double turnover](#lesson/double), [simple control](#lesson/undercut) or first clean revelation."
+      "text": "Add [thumb fan](#lesson/fan) and a short [spring](#lesson/spring) if comfortable. Choose [Revolution](#lesson/revolution) if you want another cut. For magic, study a few lessons from [Wilson or 52Kards](#note/resources) and film a [double turnover](#lesson/double), [simple control](#lesson/undercut) or first clean revelation. For a quick aerial, try the [Flick](#lesson/card-flick) or [Thumb Propulsion](#lesson/thumb-propulsion)."
     },
     {
       "period": "Week 3",
@@ -1802,7 +2004,7 @@
     },
     {
       "period": "Months 2–3 and beyond",
-      "text": "Try [isolations and aerials](#lessons/cardistry/single-card-moves-and-aerials) or build an [original transition and 30-second flow](#lesson/flourish-sequence). For magic, refine timing, try a [palm or color change](#lessons/sleight/switches-palms-counts-and-passes) and perform a [three-trick set](#lesson/three-trick-set). Revisit whatever people enjoyed most."
+      "text": "Try [single-card moves](#lessons/cardistry/single-card-moves-and-aerials) and [aerials & card shots](#lessons/cardistry/aerials-and-card-shots) or build an [original transition and 30-second flow](#lesson/flourish-sequence). For magic, refine timing, try a [palm or color change](#lessons/sleight/switches-palms-counts-and-passes) and perform a [three-trick set](#lesson/three-trick-set). Revisit whatever people enjoyed most. For a separate target-throwing challenge, try [card throwing](#lesson/card-throwing)."
     }
   ],
   "practice": {
@@ -2680,10 +2882,10 @@
         "Working deck; combined edge and bending stress"
       ],
       [
-        "Deck flips, packet aerials, card shots",
+        "Deck flips, packet aerials, card shots, recreational card throwing",
         "Broken-in for packet stability; varies by move",
         "Medium–high",
-        "Older deck over a bed or soft clean mat; impacts dent corners"
+        "Older deck over a bed or soft clean mat; impacts dent corners; use spare paper cards and a soft backstop for target throws"
       ],
       [
         "Card flicks, snap changes, intentional crimps or bends",
