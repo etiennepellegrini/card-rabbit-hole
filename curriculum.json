@@ -1840,6 +1840,29 @@
       "troubleshooting": "Manage dealing pace and keep the final display visible to the whole audience."
     },
     {
+      "id": "eight-card-brainwave",
+      "name": "8 Card Brainwave",
+      "discipline": "magic",
+      "category": "sleight-based-effects",
+      "type": "Packet prediction",
+      "difficulty": "Beginner",
+      "description": "Eight face-up cards are offered for a choice. The selected card turns out to be the only one with a different-colored back. Nick Trost's effect uses Ed Marlo's Olram Subtlety.",
+      "before": "Prepare eight ordinary cards with two different back colors as in the tutorial. Learn the one simple display move; no advanced sleights or special printed cards are needed.",
+      "prerequisites": [],
+      "tutorials": [
+        {
+          "label": "52Kards",
+          "url": "https://www.youtube.com/watch?v=7ZdnFjhcnwE"
+        },
+        {
+          "label": "52Kards lesson",
+          "url": "https://shop.52kards.com/blogs/tutorials/8-card-brainwave"
+        }
+      ],
+      "target": "Perform five consecutive runs with varied choices, a natural display, a clear final contrast and no exposed backs. Reset the packet correctly each time.",
+      "troubleshooting": "Rehearse the display slowly from a spectator's eye level, without flashing a hidden back. Keep the prepared packet apart from your regular deck and do not repeat the trick for the same audience."
+    },
+    {
       "id": "aces",
       "name": "Aces revelation",
       "discipline": "magic",
@@ -3000,6 +3023,72 @@
       "control",
       "sandwich",
       "ambitious"
+    ]
+  },
+  "christmasPlan": {
+    "title": "Christmas magic set",
+    "intro": "December 14–25, 2026 · Prepare a relaxed 3–5 trick set for family. Three well-rehearsed effects beat five shaky ones. Aim for roughly 5–12 minutes, depending on how much the spectators participate.",
+    "goal": "Three core effects ready; add up to two extras only if their full performances are dependable. Mark the existing lesson statuses as you practice; no session logging or separate checklist required.",
+    "routine": [
+      {
+        "id": "key",
+        "role": "1 · Core opener",
+        "core": true,
+        "text": "Start with a quick, friendly chosen-card revelation from an ordinary deck. Let the spectator handle the selection and make the reveal decisive. This is your easiest safety net."
+      },
+      {
+        "id": "eight-card-brainwave",
+        "role": "2 · Core visual moment",
+        "core": true,
+        "text": "Take out a separate prepared eight-card packet. Offer a genuine choice and reveal the odd back. Put the packet away afterward; do not mix it into your working deck."
+      },
+      {
+        "id": "sandwich",
+        "role": "Optional visual extra",
+        "core": false,
+        "text": "Insert before the finale only if the control and catch are reliable. A selection appearing between two marker cards is a distinct visual beat; otherwise skip it."
+      },
+      {
+        "id": "gemini",
+        "role": "Optional fourth trick / backup closer",
+        "core": false,
+        "text": "Two spectators can participate in a double coincidence. Use the correct setup for your learned handling, and reset away from the audience. If Out of This World is not ready, substitute Gemini Twins as the third core effect on performance night."
+      },
+      {
+        "id": "out-of-this-world",
+        "role": "3 · Core finale",
+        "core": true,
+        "text": "Let a spectator apparently separate reds and blacks by intuition. Use one learned handling and its required setup, preferably a separate prepared deck; leave this until last, then stop after the reveal. Swap in Gemini Twins if it is not solid."
+      }
+    ],
+    "stages": [
+      {
+        "period": "Dec 14–16 · Lock the opener and visual effect",
+        "text": "Learn [key-card discovery](#lesson/key) and [8 Card Brainwave](#lesson/eight-card-brainwave). Use two or three five-minute bursts when convenient: one mechanics drill, one complete spoken performance. Prepare the Brainwave packet and keep it separate. Goal: three clean runs of each with no tutorial or notes."
+      },
+      {
+        "period": "Dec 17–19 · Build the finale and safety net",
+        "text": "Learn one version of [Out of This World](#lesson/out-of-this-world) and [Gemini Twins](#lesson/gemini). Rehearse the exact instructions, setup, dealing pace and reveal. Decide which is your reliable closer. Do not spend the week trying to master new advanced controls."
+      },
+      {
+        "period": "Dec 20–22 · Make it a routine",
+        "text": "Run [the three-trick set](#lesson/three-trick-set) aloud, including packet changes, spectator choices and transitions. Film one run at seated eye level. If the core is solid, test [Sandwich](#lesson/sandwich) or add Gemini Twins before the finale. Otherwise stick to three."
+      },
+      {
+        "period": "Dec 23–24 · Dress rehearsal",
+        "text": "Perform two consecutive complete sets without prompts. Practice with a willing spectator if possible, using [this performance milestone](#lesson/spectator). Rehearse a dropped card, interrupted instructions, or a failed reveal: keep the tone light and move on. Pack the prepared packet and any second deck separately. Freeze the set; no new moves."
+      },
+      {
+        "period": "Dec 25 · Showtime",
+        "text": "Do one low-pressure warmup, check each setup, and ask if anyone wants to see a few tricks. Perform the strongest three to five, not every trick you know. Use different volunteers, pause after each reveal, and end on the strongest effect. No need to repeat a trick when asked."
+      }
+    ],
+    "tips": [
+      "A few spontaneous five-minute bursts are enough for most days; use one uninterrupted 10–15 minute run-through as Christmas approaches.",
+      "Use your usual deck plus a second contrasting-back deck for Brainwave and, if needed, a separate deck prepared for Out of This World. Check the exact setups in the chosen tutorials.",
+      "Keep patter simple and natural, in whichever language your audience prefers. Don't explain the method or challenge people to catch you.",
+      "If an effect needs a secret reset, do it before the set or between effects out of view. Avoid shuffling away a prepared arrangement.",
+      "Readiness gate: each included trick should survive at least three consecutive complete spoken performances, and the final set two uninterrupted dress rehearsals. If not, cut an optional effect or use the backup closer."
     ]
   }
 }

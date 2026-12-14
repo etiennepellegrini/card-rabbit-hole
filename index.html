@@ -1604,8 +1604,8 @@ const disciplines = byId(guide.disciplines);
 const categories = byId(guide.categories);
 const articles = byId(guide.articles);
 const main = document.getElementById('main');
-const tabs = [['home','Practice table'], ['lessons','Lessons'], ['roadmap','Roadmap'], ['notes','Field notes'], ['journal','Journal'], ['backup','Backups']];
-const GUIDE_VERSION='3.6', GUIDE_UPDATED='2026-12-13';
+const tabs = [['home','Practice table'], ['lessons','Lessons'], ['roadmap','Roadmap'], ['christmas','Christmas'], ['notes','Field notes'], ['journal','Journal'], ['backup','Backups']];
+const GUIDE_VERSION='3.7', GUIDE_UPDATED='2026-12-13';
 const storageKey='card-rabbit-hole-v3';
 const statuses=[['not-started','Not started'],['learning','Learning'],['reliable','Reliable']];
 const statusLabel=id=>statuses.find(([v])=>v===id)?.[1]||'Not started';
@@ -1728,6 +1728,7 @@ function home() {
   const total=lessons.size,count=counts().reliable;
   return '<section class="hero"><div><div class="kicker">A personal field guide</div><h1>The Card<br><em>Rabbit Hole.</em></h1><p>'+esc(guide.home.welcome.split(' An ordinary')[0])+'</p><div class="actions">'+link(active.length?'Resume learning →':'Start practicing →',active.length?'#lesson/'+active[0].id:'#lesson/'+picks[0],'primary')+link('Browse lessons','#lessons','soft')+'</div></div>'+cardArt()+'</section>'+
     '<div class="progress-band"><strong>Your progress</strong>'+progressBar(count,total,'Total reliable lessons')+'<span>'+esc(countText())+'</span>'+link('Lesson library →','#lessons','textlink')+'</div>'+
+    (guide.christmasPlan?'<section class="panel section"><div class="between"><div><div class="micro">Short-term goal · Dec 25</div><h2>Christmas magic set</h2><p class="small">Three reliable effects, up to two extras.</p></div>'+link('Open plan →','#christmas','btn')+'</div></section>':'')+
     '<section class="section"><div class="section-head"><h2>On my practice table</h2>'+link('30-day roadmap →','#roadmap','textlink')+'</div><p class="practice-intro small">'+(active.length?'Your '+active.length+' currently learning move'+(active.length===1?'':'s')+'. Pick one for a few minutes; notes and status are all you need.':'No moves marked Learning yet. Try one of these starters, then mark it Learning when you begin.')+'</p><div class="'+(active.length?'grid':'deck-grid')+'">'+(active.length?practiceCards:pickCards)+'</div></section>'+
     '<section class="section"><div class="section-head"><h2>Choose a discipline</h2></div><div class="lanes">'+lanes+'</div></section>'+
     '<section class="section">'+details('Start tonight with an ordinary deck','<p>'+inline(guide.home.starter)+'</p><p>'+inline(guide.home.courses)+'</p><p>'+inline(guide.home.practice)+'</p>')+'</section>'+backupQuick();
@@ -1877,8 +1878,22 @@ function note(a){
 function roadmap(){
   return head('Thirty days, loosely.','Pick a few moves you want to return to. Ten minutes and an ordinary deck are enough for tonight.')+
     '<div class="split"><div class="stack">'+guide.roadmap.map(stage=>'<section class="stage"><h2>'+esc(stage.period)+'</h2><p>'+inline(stage.text)+'</p></section>').join('')+'</div><aside class="stack">'+
+    (guide.christmasPlan?'<section class="panel"><h3>Christmas magic set</h3><p class="small">A focused plan for the next twelve days.</p>'+link('Open Christmas plan →','#christmas','btn')+'</section>':'')+
     '<section class="panel"><h3>A 15-minute session</h3><ul class="prose">'+guide.practice.session.map(t=>'<li>'+inline(t)+'</li>').join('')+'</ul>'+link('Log a session →','#journal','textlink')+'</section>'+
     details('How to practice','<p>'+inline(guide.practice.loop)+'</p><p>'+inline(guide.practice.advice)+'</p>',true)+link('Warm up your hands →','#note/hands','btn')+'</aside></div>';
+}
+function christmas(){
+  const p=guide.christmasPlan;
+  if(!p)return head('Christmas magic set','Reconnect and reload to get the latest curriculum.',crumb('Roadmap','#roadmap'));
+  const core=p.routine.filter(r=>r.core), ready=core.filter(r=>checked(r.id)).length;
+  const cards=p.routine.map(r=>{
+    const l=lessons.get(r.id);
+    return '<article class="catalog-card" data-lane="'+l.discipline+'"><div class="between"><span class="meta">'+esc(r.role)+'</span><span class="tag">'+esc(l.difficulty)+'</span></div><h2>'+lessonLink(l.id,'')+'</h2><p>'+inline(r.text)+'</p><div class="card-foot">'+link('Open lesson →','#lesson/'+l.id)+check(l.id)+'</div></article>';
+  }).join('');
+  return head(p.title,p.intro,crumb('Roadmap','#roadmap'))+
+    '<div class="progress-band"><strong>'+ready+' / '+core.length+' core effects reliable</strong>'+progressBar(ready,core.length,'Christmas core effects reliable')+'<span>'+esc(p.goal)+'</span></div>'+
+    '<section class="section"><div class="section-head"><h2>Your performance order</h2></div><div class="grid">'+cards+'</div></section>'+
+    '<section class="section"><div class="section-head"><h2>Countdown</h2></div><div class="split"><div class="stack">'+p.stages.map(s=>'<section class="stage"><h2>'+esc(s.period)+'</h2><p>'+inline(s.text)+'</p></section>').join('')+'</div><aside class="stack"><section class="panel"><h3>Performance notes</h3><ul class="prose">'+p.tips.map(t=>'<li>'+inline(t)+'</li>').join('')+'</ul></section>'+link('Three-trick set →','#lesson/three-trick-set','btn')+'</aside></div></section>';
 }
 function entry(e){
   const reps=e.clean===null && e.attempts===null?'':(e.clean??'—')+' / '+(e.attempts??'—')+' clean reps';
@@ -1907,6 +1922,7 @@ function render({focus=false,scroll=true}={}){
     case 'lessons':main.innerHTML=catalog(parts,query);results();break;
     case 'lesson': main.innerHTML=lessons.has(id)?lesson(lessons.get(id)):missing();break;
     case 'roadmap':main.innerHTML=roadmap();break;
+    case 'christmas':main.innerHTML=christmas();break;
     case 'notes':main.innerHTML=notes();break;
     case 'note':main.innerHTML=articles.has(id)?note(articles.get(id)):missing();break;
     case 'journal':main.innerHTML=journal(lessons.has(id)?id:'');break;
@@ -1999,7 +2015,7 @@ main.addEventListener('change',async ev=>{
   if(el.dataset.status){
     const id=el.dataset.status,next=el.value;setRecord(id,{status:next});
     const view=readRoute().parts[0];
-    if(view==='lessons')results();else if(view==='home')render({scroll:false});
+    if(view==='lessons')results();else if(view==='home'||view==='christmas')render({scroll:false});
     announce('Marked '+statusLabel(next)+'.');return;
   }
   if(el.dataset.warm){if(el.checked)warmChecks.add(el.dataset.warm);else warmChecks.delete(el.dataset.warm);return;}
@@ -2028,7 +2044,7 @@ window.addEventListener('storage',e=>{
   if(e.key!==storageKey||!e.newValue)return;
   try{state=validate(JSON.parse(e.newValue));}catch{return;}
   const view=readRoute().parts[0];
-  if(view==='lesson'||view==='home'||view==='lessons'){
+  if(view==='lesson'||view==='home'||view==='lessons'||view==='christmas'){
     if(document.activeElement?.matches('textarea,input,select')){announce('Practice data changed in another tab. Reopen this page to refresh.');return;}
     render({scroll:false});
   }
