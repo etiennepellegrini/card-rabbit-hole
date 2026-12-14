@@ -1605,7 +1605,7 @@ const categories = byId(guide.categories);
 const articles = byId(guide.articles);
 const main = document.getElementById('main');
 const tabs = [['home','Practice table'], ['lessons','Lessons'], ['roadmap','Roadmap'], ['notes','Field notes'], ['journal','Journal'], ['backup','Backups']];
-const GUIDE_VERSION='3.5', GUIDE_UPDATED='2026-12-08';
+const GUIDE_VERSION='3.6', GUIDE_UPDATED='2026-12-13';
 const storageKey='card-rabbit-hole-v3';
 const statuses=[['not-started','Not started'],['learning','Learning'],['reliable','Reliable']];
 const statusLabel=id=>statuses.find(([v])=>v===id)?.[1]||'Not started';
@@ -1803,12 +1803,11 @@ function lesson(l){
   const before = '<p>'+inline(l.before)+'</p>' +
     (l.prerequisites.length ? '<div class="chips">'+l.prerequisites.map(id=>lessonLink(id)).join('')+'</div>' : '');
   const deckLinks = [link('Deck wear guide','#note/decks/move-by-move-wear-guide','pill')];
-  if (l.id==='faro' || l.id==='waterfall') {
-    deckLinks.push(link('Faro edge care','#note/decks/faro-protect-the-edges','pill'), link('Hand comfort','#note/hands','pill'));
-  }
+  if (l.id==='faro' || l.id==='waterfall') deckLinks.push(link('Faro edge care','#note/decks/faro-protect-the-edges','pill'));
+  if (['faro','waterfall','classic-waterfall'].includes(l.id)) deckLinks.push(link('Hand comfort','#note/hands','pill'));
   return `<header class="lesson-title" data-lane="${d.id}">
     ${crumb('Lesson library',catalogHref())}
-    <div class="kicker">${suits(d.id)} &nbsp; ${esc(l.type)}</div>
+    <div class="kicker">${suits(d.id)} &nbsp; ${esc(d.name)} · ${esc(l.type)}</div>
     <h1>${esc(l.name)}</h1>
     <p class="lead">${esc(l.description)}</p>
     <div class="chips"><span class="tag">${esc(l.difficulty)}</span>

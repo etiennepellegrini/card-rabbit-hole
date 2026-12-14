@@ -136,7 +136,6 @@
     }
   ],
   "difficulties": [
-    "First trick",
     "Beginner",
     "Intermediate",
     "Stretch",
@@ -315,7 +314,7 @@
       "name": "Table riffle shuffle",
       "discipline": "handling",
       "category": "honest-shuffles-and-dealing",
-      "type": "Poker handling",
+      "type": "Shuffle",
       "difficulty": "Beginner",
       "description": "Mix two packets low against a table while concealing their faces.",
       "before": "Squaring.",
@@ -341,7 +340,7 @@
       "name": "Ordinary cut & deal",
       "discipline": "handling",
       "category": "honest-shuffles-and-dealing",
-      "type": "Poker handling",
+      "type": "Cut & deal",
       "difficulty": "Beginner",
       "description": "Complete a plain table cut and deal cards face down in the agreed order.",
       "before": "Mechanics grip and squaring.",
@@ -363,7 +362,7 @@
       "name": "Casino-style shuffle sequence",
       "discipline": "handling",
       "category": "honest-shuffles-and-dealing",
-      "type": "Poker handling",
+      "type": "Shuffle sequence",
       "difficulty": "Optional",
       "description": "Practice one room-style sequence: two riffles, a box or strip, another riffle, then the final cut.",
       "before": "Table riffle and ordinary table cut.",
@@ -848,31 +847,75 @@
       ]
     },
     {
-      "id": "waterfall",
-      "name": "Waterfall / Faro cascade",
+      "id": "classic-waterfall",
+      "name": "Waterfall (no Faro)",
       "discipline": "cardistry",
       "category": "dribbles-springs-and-cascades",
       "type": "Cascade",
       "difficulty": "Intermediate",
-      "description": "Release an interlaced deck into a descending stream. Tutorials use different waterfall setups.",
-      "before": "Dribble and a clean Faro for this setup.",
+      "description": "Bow a single squared deck, then release the cards vertically into your other hand in a smooth stream. No split or Faro weave is needed.",
+      "before": "Comfortable deck grip and a short dribble; a Faro is not required.",
+      "prerequisites": [
+        "dribble"
+      ],
+      "tutorials": [
+        {
+          "label": "Lotus in Hand",
+          "url": "https://www.youtube.com/watch?v=uWM2k6XkiiA"
+        },
+        {
+          "label": "School of Cardistry",
+          "url": "https://www.youtube.com/watch?v=jhtLZ0t6WWs"
+        },
+        {
+          "label": "52Kards",
+          "url": "https://www.youtube.com/watch?v=F0_4A-XyLxE"
+        },
+        {
+          "label": "52Kards illustrated lesson",
+          "url": "https://shop.52kards.com/blogs/tutorials/waterfall"
+        }
+      ],
+      "target": "Catch three short, even streams from a single squared deck without dropping cards; gradually increase the distance.",
+      "troubleshooting": "Use a flexible deck and a small, even bow. Keep the receiving hand cupped and close, and release pressure gradually rather than dropping the whole pack. Rest the deck flat afterward and stop if a finger locks or hurts.",
+      "aliases": [
+        "Classic waterfall",
+        "Non-Faro waterfall",
+        "Single-pack waterfall"
+      ],
+      "deckRule": "classic-waterfall"
+    },
+    {
+      "id": "waterfall",
+      "name": "Faro cascade",
+      "discipline": "cardistry",
+      "category": "dribbles-springs-and-cascades",
+      "type": "Cascade",
+      "difficulty": "Intermediate",
+      "description": "Let two interwoven packets fall into the receiving hand as a continuous cascade. Unlike the ordinary Waterfall, this starts with a Faro weave.",
+      "before": "Dribble and a smooth Faro weave; a full perfect weave is useful but not essential for the flourish.",
       "prerequisites": [
         "dribble",
         "faro"
       ],
       "tutorials": [
         {
-          "label": "52Kards Waterfall video",
-          "url": "https://52kards.com/video/waterfall/"
-        },
-        {
           "label": "Lotus in Hand",
           "url": "https://www.youtube.com/watch?v=H0uZAZ537kI"
+        },
+        {
+          "label": "Cardistry Base — Cascade",
+          "url": "https://cardistrybase.com/moves/40c4d236-a9ad-47c6-a36b-3b7d1e6677e6"
         }
       ],
       "target": "Make three low cascades with an even release and no cards escaping.",
-      "troubleshooting": "Start close to the receiving hand. Restart with a clean weave if an edge catches and use a flexible working deck.",
-      "deckRule": "waterfall"
+      "troubleshooting": "Start low over a soft surface. Use a lightly interwoven, even pair of packets, follow the tutorial's grip, and release gently. Reset rather than forcing a caught edge. This is not the single-pack Waterfall.",
+      "deckRule": "waterfall",
+      "aliases": [
+        "Cascade",
+        "Faro waterfall",
+        "Interlaced cascade"
+      ]
     },
     {
       "id": "twirl",
@@ -1712,7 +1755,7 @@
       "discipline": "magic",
       "category": "self-working-effects",
       "type": "Location effect",
-      "difficulty": "First trick",
+      "difficulty": "Beginner",
       "description": "Reveal a freely chosen card with an ordinary deck and a simple location principle.",
       "before": "Key-card principle.",
       "prerequisites": [
@@ -1733,7 +1776,7 @@
       "discipline": "magic",
       "category": "self-working-effects",
       "type": "Coincidence",
-      "difficulty": "First trick",
+      "difficulty": "Beginner",
       "description": "Let two spectator choices produce matching surprises. It rewards clear instructions and timing.",
       "before": "Comfortable dealing.",
       "prerequisites": [
@@ -2884,7 +2927,13 @@
         "Inexpensive, relatively fresh deck; not a frayed old deck"
       ],
       [
-        "Faro cascade / waterfall",
+        "Waterfall (no Faro)",
+        "Flexible, clean working deck",
+        "Medium",
+        "Repeated bowing; use light pressure and rest flat. No weaving edge stress."
+      ],
+      [
+        "Faro cascade",
         "Sound, flexible deck; clean weave",
         "Medium–high",
         "Working deck; combined edge and bending stress"
@@ -2918,6 +2967,7 @@
       "pressure",
       "spring",
       "faro",
+      "classic-waterfall",
       "waterfall",
       "aerial",
       "marks"
